@@ -127,7 +127,14 @@ Page({
           total: pagination.total,
           hasMore: pagination.page < pagination.totalPages,
           page: append ? this.data.page : 1,
+          isAnimating: !append // Trigger animation when not appending
         });
+        
+        if (!append) {
+          setTimeout(() => {
+            this.setData({ isAnimating: false });
+          }, 600);
+        }
       }
     } catch (err) {} finally {
       this.setData({ loading: false });

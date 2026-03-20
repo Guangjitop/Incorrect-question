@@ -13,13 +13,13 @@
     <view class="overview-card">
       <view class="greeting">温故而知新</view>
       <view class="stats-row">
-        <view class="stat-item">
-          <text class="stat-num">0</text>
+        <view class="stat-item" bindtap="goToReview">
+          <text class="stat-num">{{todayReviewCount}}</text>
           <text class="stat-label">今日待复习</text>
         </view>
         <view class="divider"></view>
         <view class="stat-item">
-          <text class="stat-num">12</text>
+          <text class="stat-num">{{totalCount}}</text>
           <text class="stat-label">累计错题</text>
         </view>
       </view>

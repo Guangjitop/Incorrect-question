@@ -9,7 +9,8 @@
     "pages/upload/edit/index",
     "pages/upload/ocr/index",
     "pages/user/stats/index",
-    "pages/user/feedback/index"
+    "pages/user/feedback/index",
+    "pages/review/index/index"
   ],
   "window": {
     "backgroundTextStyle": "dark",

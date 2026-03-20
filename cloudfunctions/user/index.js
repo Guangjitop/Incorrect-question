@@ -239,12 +239,24 @@ async function handleGetStats(openid) {
   if (totalCount === 0) {
     return success({
       totalCount: 0,
+      todayReviewCount: 0,
       bySubject: [],
       byMastery: [],
       recentDays: [],
       masteredRate: 0,
     }, '暂无错题数据');
   }
+
+  // 1.5 今日待复习数
+  const { total: todayReviewCount } = await errQuesCol
+    .where(_.and([
+      { _openid: openid },
+      _.or([
+        { nextReviewTime: _.lte(new Date()) },
+        { nextReviewTime: _.exists(false), mastery: _.lt(5) }
+      ])
+    ]))
+    .count();
 
   // 2. 按学科统计
   const subjectAgg = await errQuesCol
@@ -328,6 +340,7 @@ async function handleGetStats(openid) {
 
   return success({
     totalCount,
+    todayReviewCount,
     bySubject,
     byMastery,
     recentDays,

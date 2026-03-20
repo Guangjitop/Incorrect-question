@@ -59,17 +59,22 @@
 .tab-item.active {
   color: var(--ink-black);
   font-weight: 500;
+  transform: scale(1.05);
 }
-.tab-item.active::after {
+.tab-item::after {
   content: '';
   position: absolute;
   bottom: 0px;
   left: 50%;
   transform: translateX(-50%);
-  width: 16px;
+  width: 0;
   height: 2px;
   background: var(--cinnabar-red);
   border-radius: 1px;
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.tab-item.active::after {
+  width: 16px;
 }
 .more-filter {
   display: flex; align-items: center; font-size: 13px; color: var(--ink-light);
@@ -87,6 +92,15 @@
 .list-section {
   flex: 1; padding: 0 20px; box-sizing: border-box;
   position: relative;
+}
+
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.list-animate {
+  animation: slideFadeIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
 /* 列表背景的淡墨水装饰 */

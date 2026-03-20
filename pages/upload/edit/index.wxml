@@ -1,1 +1,38 @@
-<view class="page-upload-edit"></view>
+<view class="page-upload-edit">
+  <!-- 图片预览区域 -->
+  <view class="image-section">
+    <image src="{{imageFileID}}" mode="aspectFit" class="preview-img"></image>
+  </view>
+
+  <!-- 置信度警告栏 -->
+  <view class="warning-bar" wx:if="{{needsReview}}">
+    <text class="warning-text">⚠️ 识别置信度较低 ({{overallConfidence}}%)，请点击标红文本查阅修改</text>
+  </view>
+
+  <!-- OCR 识别结果区块展示 -->
+  <view class="ocr-section">
+    <view class="block-list">
+      <block wx:for="{{layoutBlocks}}" wx:key="id">
+        <text class="ocr-block {{item.isLowConf ? 'low-conf' : ''}}" data-index="{{index}}" bindtap="onBlockClick">{{item.text}}</text>
+      </block>
+    </view>
+  </view>
+
+  <!-- 底部保存按钮 -->
+  <view class="footer">
+    <button class="save-btn" bindtap="onSave">保存错题</button>
+  </view>
+
+  <!-- 行内编辑弹窗 -->
+  <view class="edit-modal" wx:if="{{showEditModal}}">
+    <view class="modal-mask" bindtap="cancelEdit"></view>
+    <view class="modal-content">
+      <view class="modal-header">校对识别结果</view>
+      <textarea class="edit-textarea" value="{{editingText}}" bindinput="onEditInput" auto-height auto-focus></textarea>
+      <view class="modal-footer">
+        <button class="btn cancel" bindtap="cancelEdit">取消</button>
+        <button class="btn confirm" bindtap="confirmEdit">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

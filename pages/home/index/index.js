@@ -1,7 +1,9 @@
 Page({
   data: {
     statusBarHeight: 20,
-    navBarHeight: 44
+    navBarHeight: 44,
+    todayReviewCount: 0,
+    totalCount: 0
   },
   onLoad() {
     this.initNavBar();
@@ -10,6 +12,7 @@ Page({
     if (typeof this.getTabBar === 'function' && this.getTabBar()) {
       this.getTabBar().setData({ selected: 0 });
     }
+    this.fetchHomeStats();
   },
   initNavBar() {
     try {
@@ -30,5 +33,25 @@ Page({
   },
   goToList() {
     wx.switchTab({ url: '/pages/mistake/list/index' });
+  },
+  goToReview() {
+    wx.navigateTo({ url: '/pages/review/index/index' });
+  },
+  async fetchHomeStats() {
+    try {
+      const res = await wx.cloud.callFunction({
+        name: 'user',
+        data: { action: 'getStats' }
+      });
+      if (res.result && res.result.code === 0) {
+        const { totalCount, todayReviewCount } = res.result.data;
+        this.setData({
+          totalCount: totalCount || 0,
+          todayReviewCount: todayReviewCount || 0
+        });
+      }
+    } catch (err) {
+      console.error('获取首页统计失败', err);
+    }
   }
 });

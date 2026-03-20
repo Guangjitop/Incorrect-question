@@ -1,0 +1,63 @@
+<view class="review-page">
+  <view class="custom-nav-wrap">
+    <view style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+    <view class="custom-nav-bar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+      <view class="back-btn" bindtap="goBack">
+        <view class="back-arrow"></view>
+      </view>
+      <text class="custom-nav-title">温故知新</text>
+    </view>
+  </view>
+
+  <view class="ink-bg-decoration-top"></view>
+
+  <view class="main-body" style="margin-top: {{statusBarHeight + navBarHeight}}px;">
+    
+    <block wx:if="{{loading}}">
+      <view class="loading-state">墨香酝酿中...</view>
+    </block>
+
+    <block wx:elif="{{reviewList.length === 0}}">
+      <empty-state text="今日复习已完成，少侠好身手！"></empty-state>
+      <view class="action-btn action-primary back-home-btn" bindtap="goBack">
+        <text class="action-text">返回首页</text>
+      </view>
+    </block>
+
+    <block wx:else>
+      <view class="progress-bar">
+        <text class="progress-text">进度：{{currentIndex + 1}} / {{totalReviewSize}}</text>
+      </view>
+
+      <view class="card-container">
+        <scroll-view scroll-y class="review-card">
+          <!-- 学科角标 -->
+          <view class="subject-tag">{{currentQuestion.subject || '其他'}}</view>
+          
+          <view class="card-content">
+            <!-- 文本优先展示 -->
+            <text class="question-text" wx:if="{{currentQuestion.content}}">{{currentQuestion.content}}</text>
+            
+            <!-- 如果有图片则展示图片 -->
+            <image 
+              class="question-image" 
+              wx:if="{{currentQuestion.croppedFileID || currentQuestion.imageFileID}}" 
+              src="{{currentQuestion.croppedFileID || currentQuestion.imageFileID}}" 
+              mode="widthFix"
+              bindtap="previewImage"
+            ></image>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="action-area">
+        <view class="btn-group">
+          <view class="btn btn-unmastered" bindtap="markStatus" data-mastery="1">未掌握</view>
+          <view class="btn btn-fuzzy" bindtap="markStatus" data-mastery="3">模糊</view>
+          <view class="btn btn-mastered" bindtap="markStatus" data-mastery="5">已掌握</view>
+        </view>
+      </view>
+    </block>
+
+  </view>
+</view>

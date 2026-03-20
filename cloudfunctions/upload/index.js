@@ -105,13 +105,20 @@ async function handleOcrByTencent(event) {
     
     // 4. 解析结果 (腾讯云返回的文本在 TextDetections 数组的 DetectedText 字段里)
     const textDetections = ocrRes.TextDetections || [];
-    const fullText = textDetections.map(item => item.DetectedText).join('\n');
+    
+    // 引入后处理模块解析置信度与排版
+    const { processOcrResult } = require('./postprocess');
+    const processedData = processOcrResult(textDetections, 85);
 
     return success({
-      fullText,
+      fullText: processedData.fullText,
       fileID,
       channelUsed,
       requestId: ocrRes.RequestId || '',
+      // 新增错题质量优化分析数据
+      overallConfidence: processedData.overallConfidence,
+      needsReview: processedData.needsReview,
+      layoutBlocks: processedData.layoutBlocks
     }, '腾讯云 OCR 识别成功');
 
   } catch (e) {

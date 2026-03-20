@@ -37,6 +37,10 @@ exports.main = async (event, context) => {
         return await handleBatchMove(event, openid);
       case 'batchMark':
         return await handleBatchMark(event, openid);
+      case 'getReviewList':
+        return await handleGetReviewList(event, openid);
+      case 'updateReviewStatus':
+        return await handleUpdateReviewStatus(event, openid);
       default:
         return fail(`未知操作: ${action}`);
     }
@@ -61,6 +65,10 @@ async function handleAdd(event, openid) {
     mastery = 1,
     folder = 'default',
     tags = [],
+    // 新增质量相关字段
+    raw_text = '',
+    confidence = 0,
+    layout_blocks = [],
   } = event;
 
   if (!subject || !content) {
@@ -73,12 +81,19 @@ async function handleAdd(event, openid) {
       _openid: openid,
       subject,
       subjectType,
-      content,
+      content, // 兼容现有列表和详情，前端统一传 final_text 至 content
       imageFileID,
       croppedFileID,
       mastery: Number(mastery),
       folder,
       tags,
+      // 错题录入质量字段
+      raw_text,
+      final_text: content,
+      confidence,
+      layout_blocks,
+      reviewCount: 0,
+      nextReviewTime: now,
       createdAt: now,
       updatedAt: now,
     },
@@ -374,4 +389,76 @@ async function handleBatchMark(event, openid) {
     });
 
   return success({ updated: res.stats.updated }, `成功标记 ${res.stats.updated} 道错题`);
+}
+
+// ================================================================
+//  获取待复习错题列表
+//  参数: limit (可选)
+// ================================================================
+async function handleGetReviewList(event, openid) {
+  const { limit = 20 } = event;
+
+  // 查询条件：
+  // 1. 本人的错题
+  // 2. nextReviewTime <= 当前时间，或者 (nextReviewTime不存在，且掌握程度不是已掌握(5))
+  const condition = _.and([
+    { _openid: openid },
+    _.or([
+      { nextReviewTime: _.lte(new Date()) },
+      { nextReviewTime: _.exists(false), mastery: _.lt(5) }
+    ])
+  ]);
+
+  const { data: list } = await collection
+    .where(condition)
+    .orderBy('createdAt', 'asc') // 优先复习最早的
+    .limit(limit)
+    .get();
+
+  return success({ list }, '获取复习列表成功');
+}
+
+// ================================================================
+//  更新题目复习状态
+//  参数: id, mastery (1:未掌握, 3:模糊, 5:已掌握)
+// ================================================================
+async function handleUpdateReviewStatus(event, openid) {
+  const { id, mastery } = event;
+  if (!id) return fail('缺少参数: id');
+  if (![1, 3, 5].includes(Number(mastery))) return fail('无效的掌握程度');
+
+  const { data: existing } = await collection.doc(id).get();
+  if (existing._openid !== openid) {
+    return fail('无权修改该错题', 403);
+  }
+
+  const currentCount = existing.reviewCount || 0;
+  const nextCount = currentCount + 1;
+  const m = Number(mastery);
+  
+  // 简单间隔计算
+  let offsetDays = 1;
+  if (m === 1) {
+    offsetDays = 1; // 明天再复习
+  } else if (m === 3) {
+    // 模糊，天数递增，但不超过7天
+    offsetDays = Math.min(nextCount * 2, 7);
+  } else if (m === 5) {
+    // 认识，默认间隔更长
+    offsetDays = Math.min(nextCount * 5 + 2, 30);
+  }
+
+  const nextDate = new Date();
+  nextDate.setDate(nextDate.getDate() + offsetDays);
+
+  const res = await collection.doc(id).update({
+    data: {
+      mastery: m,
+      reviewCount: nextCount,
+      nextReviewTime: nextDate,
+      updatedAt: db.serverDate(),
+    }
+  });
+
+  return success({ updated: res.stats.updated, nextReviewTime: nextDate }, '复习状态更新成功');
 }

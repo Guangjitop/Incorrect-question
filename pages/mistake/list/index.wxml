@@ -31,10 +31,11 @@
 
   <scroll-view class="list-section" style="padding-top: {{statusBarHeight + navBarHeight + headerHeight - 10}}px;" scroll-y bindscrolltolower="onReachBottom" enable-flex>
     <view class="ink-bg-decoration"></view>
-    
-    <block wx:for="{{errorList}}" wx:key="id">
-      <mistake-card item="{{item}}" isBatchMode="{{isBatchMode}}" bindtapcard="onCardTap" binddeletecard="onSingleDelete"></mistake-card>
-    </block>
+    <view class="{{isAnimating ? 'list-animate' : ''}}">
+      <block wx:for="{{errorList}}" wx:key="id">
+        <mistake-card item="{{item}}" isBatchMode="{{isBatchMode}}" bindtapcard="onCardTap" binddeletecard="onSingleDelete"></mistake-card>
+      </block>
+    </view>
     
     <view class="loading-tip" wx:if="{{loading}}"><text>纸落云烟...</text></view>
     <view class="loading-tip" wx:if="{{!hasMore && errorList.length > 0}}"><text>— 尽矣 —</text></view>

@@ -1,0 +1,190 @@
+/* 复习卡片页面样式 */
+.review-page {
+  /* 使用现有主题色变量或基础色 */
+  min-height: 100vh;
+  background-color: #F7F7F5;
+  color: #1a1e24;
+  display: flex;
+  flex-direction: column;
+}
+
+.custom-nav-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background-color: #F7F7F5;
+}
+
+.custom-nav-bar {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 0 16px;
+}
+
+.back-btn {
+  padding: 10px;
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-arrow {
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #1a1e24;
+  border-left: 2px solid #1a1e24;
+  transform: rotate(-45deg);
+}
+
+.custom-nav-title {
+  font-size: 16px;
+  font-weight: 500;
+  flex: 1;
+  text-align: center;
+}
+
+/* 水墨风顶部装饰（复用其他页面） */
+.ink-bg-decoration-top {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle at top right, rgba(0,0,0,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.main-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 16px;
+}
+
+.loading-state {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin-top: 50px;
+}
+
+.back-home-btn {
+  margin-top: 30px;
+  width: 160px;
+  align-self: center;
+}
+
+.progress-bar {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.progress-text {
+  font-size: 13px;
+  color: #5c6b73;
+  padding: 4px 12px;
+  background: rgba(0,0,0,0.04);
+  border-radius: 12px;
+}
+
+.card-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.review-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+  position: relative;
+  padding: 24px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.subject-tag {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #1a1e24;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-bottom-left-radius: 12px;
+  border-top-right-radius: 16px;
+}
+
+.card-content {
+  flex: 1;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.question-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #1a1e24;
+  margin-bottom: 16px;
+}
+
+.question-image {
+  width: 100%;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.action-area {
+  padding-bottom: env(safe-area-inset-bottom);
+  margin-bottom: 20px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.btn {
+  flex: 1;
+  height: 48px;
+  line-height: 48px;
+  text-align: center;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn:active {
+  opacity: 0.8;
+  transform: scale(0.98);
+}
+
+.btn-unmastered {
+  background-color: #fff;
+  border: 1px solid #e0e0e0;
+  color: #5c6b73;
+}
+
+.btn-fuzzy {
+  background-color: #f1f3f5;
+  color: #333;
+}
+
+.btn-mastered {
+  background-color: #1a1e24;
+  color: #fff;
+}
