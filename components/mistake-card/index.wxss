@@ -1,0 +1,100 @@
+.error-card {
+  background: transparent;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: stretch;
+  transition: all 0.2s;
+  position: relative;
+  /* 水墨风卡片：去除厚重阴影，使用淡下划线分割 */
+  border-bottom: 1px solid var(--ink-border);
+}
+
+.error-card.is-selected {
+  background: rgba(69, 93, 122, 0.03);
+}
+
+.card-hover { background: rgba(0, 0, 0, 0.01); }
+
+.checkbox-area {
+  display: flex;
+  align-items: center;
+  padding-right: 16px;
+}
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-light);
+  position: relative;
+  transition: all 0.2s;
+  background: transparent;
+}
+.checkbox.checked { 
+  background: var(--indigo-blue); 
+  border-color: var(--indigo-blue); 
+}
+.checkbox.checked::after {
+  content: '';
+  position: absolute;
+  left: 6px; top: 3px;
+  width: 5px; height: 10px;
+  border: 2px solid #fff;
+  border-top: none; border-left: none;
+  transform: rotate(45deg);
+}
+
+.card-content { flex: 1; min-width: 0; }
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+/* 学科标签印章化 */
+.tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 2px;
+  display: inline-block;
+  font-family: inherit;
+  border: 1px solid currentColor;
+  transform: rotate(-2deg);
+}
+.tag-math, .tag-undefined, .tag- { color: var(--indigo-blue); background: rgba(69,93,122,0.05); }
+.tag-english { color: var(--ink-light); background: rgba(92,107,115,0.05); }
+.tag-chinese { color: #8e6c51; background: rgba(142,108,81,0.05); }
+.tag-physics { color: #4a5d4e; background: rgba(74,93,78,0.05); }
+.tag-chemistry { color: #6a4c6a; background: rgba(106,76,106,0.05); }
+.tag-biology { color: #5a7a6b; background: rgba(90,122,107,0.05); }
+
+.time { font-size: 12px; color: var(--ink-light); opacity: 0.8; letter-spacing: 1px; }
+
+.card-body { margin-bottom: 16px; }
+.content {
+  font-size: 16px; color: var(--ink-black); line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  text-align: justify;
+}
+
+.card-footer {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 12px; 
+}
+.mastery { font-size: 12px; color: var(--ink-light); }
+.stars { color: var(--indigo-blue); margin-left: 6px; letter-spacing: 2px; font-family: "SimSun", serif; }
+
+.action-btn { 
+  font-size: 13px; 
+  padding: 4px 10px; 
+  color: var(--cinnabar-red); 
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+.action-btn:active {
+  background: rgba(192, 72, 81, 0.05);
+  border-radius: 12px;
+}

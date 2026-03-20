@@ -1,0 +1,29 @@
+<view class="account-page">
+  <view class="account-header">
+    <text class="title">身份凭证</text>
+    <view class="ink-line"></view>
+  </view>
+
+  <view class="paper-container">
+    <view class="info-row">
+      <view class="info-label"><text class="dot"></text> 名号</view>
+      <text class="info-value">{{nickName || '求知若渴的学子'}}</text>
+    </view>
+    <view class="info-row" bindtap="onBindEmail" hover-class="menu-hover">
+      <view class="info-label"><text class="dot"></text> 书信 (邮箱)</view>
+      <text wx:if="{{email}}" class="info-value">{{email}}</text>
+      <text wx:else class="info-value unbind">墨迹未干（点击绑定）</text>
+    </view>
+    <view class="info-row" bindtap="onBindPhone" hover-class="menu-hover">
+      <view class="info-label"><text class="dot"></text> 飞鸽 (手机)</view>
+      <text wx:if="{{maskedPhone}}" class="info-value">{{maskedPhone}}</text>
+      <text wx:else class="info-value unbind">鸿雁未至（点击绑定）</text>
+    </view>
+  </view>
+
+  <view class="action-area">
+    <button class="btn-danger" bindtap="onLogout">退隐居室 (退出登录)</button>
+  </view>
+  
+  <view class="ink-splash"></view>
+</view>

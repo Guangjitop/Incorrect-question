@@ -1,0 +1,24 @@
+<view class="error-card {{item.selected ? 'is-selected' : ''}}" bindtap="onTap" hover-class="{{!isBatchMode ? 'card-hover' : ''}}">
+  <!-- 批量选择占位 -->
+  <view class="checkbox-area" wx:if="{{isBatchMode}}">
+    <view class="checkbox {{item.selected ? 'checked' : ''}}"></view>
+  </view>
+
+  <view class="card-content">
+    <view class="card-header">
+      <view class="title-tags">
+        <text class="tag tag-{{item.subjectType}}">{{item.subject}}</text>
+      </view>
+      <text class="time">{{item.createTime}}</text>
+    </view>
+    <view class="card-body">
+      <text class="content clamp-3">{{item.content}}</text>
+    </view>
+    <view class="card-footer">
+      <view class="mastery">掌握程度 <text class="stars">{{item.masteryStars}}</text></view>
+      <view class="single-actions" wx:if="{{!isBatchMode}}">
+        <text class="action-btn text-danger" catchtap="onDelete">删除</text>
+      </view>
+    </view>
+  </view>
+</view>

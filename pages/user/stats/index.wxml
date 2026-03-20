@@ -1,0 +1,80 @@
+<view class="stats-page">
+  <!-- 空状态 -->
+  <view wx:if="{{!loading && totalCount === 0}}" class="empty-state">
+    <text class="empty-icon">砚</text>
+    <text class="empty-text">尚无错题记录</text>
+    <text class="empty-hint">去添加第一道错题吧</text>
+  </view>
+
+  <block wx:if="{{totalCount > 0}}">
+    <!-- 总览卡片 -->
+    <view class="overview-section">
+      <view class="stat-card">
+        <text class="stat-number">{{totalCount}}</text>
+        <text class="stat-label">总题数</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-number">{{masteredRate}}%</text>
+        <text class="stat-label">已掌握</text>
+      </view>
+      <view class="stat-card">
+        <text class="stat-number">{{bySubject.length}}</text>
+        <text class="stat-label">涉及学科</text>
+      </view>
+    </view>
+
+    <!-- 学科分布 -->
+    <view class="section-block">
+      <view class="section-header">
+        <text class="section-icon">科</text>
+        <text class="section-title">学科分布</text>
+      </view>
+      <view class="subject-list">
+        <view wx:for="{{bySubject}}" wx:key="subject" class="subject-row">
+          <text class="subject-name">{{item.subject}}</text>
+          <view class="subject-bar-wrap">
+            <view class="subject-bar" style="width: {{totalCount > 0 ? (item.count / totalCount * 100) : 0}}%;"></view>
+          </view>
+          <text class="subject-count">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 掌握程度 -->
+    <view class="section-block">
+      <view class="section-header">
+        <text class="section-icon" style="color:#6a4c6a;">握</text>
+        <text class="section-title">掌握程度</text>
+      </view>
+      <view class="mastery-list">
+        <view wx:for="{{byMastery}}" wx:key="mastery" class="mastery-row">
+          <text class="mastery-label">{{item.label}}</text>
+          <view class="mastery-bar-wrap">
+            <view class="mastery-bar mastery-{{item.mastery}}" style="width: {{totalCount > 0 ? (item.count / totalCount * 100) : 0}}%;"></view>
+          </view>
+          <text class="mastery-count">{{item.count}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 近7天趋势 -->
+    <view class="section-block">
+      <view class="section-header">
+        <text class="section-icon" style="color:#8e6c51;">趋</text>
+        <text class="section-title">近七日新增</text>
+      </view>
+      <view class="trend-chart">
+        <view wx:for="{{recentDays}}" wx:key="date" class="trend-bar-col">
+          <text class="trend-count">{{item.count}}</text>
+          <view class="trend-bar" style="height: {{item.barHeight}}rpx;"></view>
+          <text class="trend-day">{{item.weekday}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <text class="loading-text">研墨载入中...</text>
+  </view>
+</view>

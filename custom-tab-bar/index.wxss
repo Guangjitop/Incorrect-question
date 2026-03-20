@@ -1,0 +1,39 @@
+.tab-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 120rpx; /* Increased height */
+  background: white;
+  display: flex;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.03);
+  z-index: 999;
+}
+
+.tab-bar-border {
+  background-color: rgba(0, 0, 0, 0.05);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1px;
+  transform: scaleY(0.5);
+}
+
+.tab-bar-item {
+  flex: 1;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.tab-text {
+  font-size: 36rpx; /* Larger font size */
+  font-weight: 500;
+  letter-spacing: 4rpx;
+  /* Simulating Chinese ink style */
+  font-family: "PingFang SC", "Helvetica Neue", "KaiTi", "楷体", serif;
+}

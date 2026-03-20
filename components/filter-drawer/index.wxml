@@ -1,0 +1,34 @@
+<view class="drawer-mask" wx:if="{{visible}}" bindtap="close" catchtouchmove="true"></view>
+<view class="drawer-panel {{visible ? 'show' : ''}}" catchtouchmove="true">
+  <view class="drawer-header">
+    <text class="title">筛选错题</text>
+  </view>
+  
+  <scroll-view scroll-y class="drawer-body">
+
+    <!-- 掌握程度 -->
+    <view class="filter-section">
+      <view class="section-title">掌握程度</view>
+      <view class="tag-list">
+        <view class="tag {{item.selected ? 'active' : ''}}" wx:for="{{masteryLevels}}" wx:key="value" bindtap="toggleMastery" data-index="{{index}}">
+          {{item.label}}
+        </view>
+      </view>
+    </view>
+    <!-- 快捷时间 -->
+    <view class="filter-section">
+      <view class="section-title">时间范围</view>
+      <view class="tag-list">
+        <view class="tag {{timeRange === 'recent7' ? 'active' : ''}}" bindtap="setTimeRange" data-range="recent7">近7天</view>
+        <view class="tag {{timeRange === 'recent30' ? 'active' : ''}}" bindtap="setTimeRange" data-range="recent30">近30天</view>
+        <view class="tag {{timeRange === 'thisMonth' ? 'active' : ''}}" bindtap="setTimeRange" data-range="thisMonth">本月</view>
+        <view class="tag {{timeRange === 'all' ? 'active' : ''}}" bindtap="setTimeRange" data-range="all">全部</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="drawer-footer">
+    <button class="btn-reset" bindtap="reset">重置</button>
+    <button class="btn-apply" bindtap="apply">应用</button>
+  </view>
+</view>

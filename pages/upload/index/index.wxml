@@ -1,0 +1,17 @@
+<view class="upload-page">
+  <view class="hero">
+    <text class="title">录错题</text>
+    <view class="ink-line"></view>
+    <text class="subtitle">支持相册导入与拍照识别</text>
+  </view>
+  
+  <view class="upload-btn" bindtap="chooseImage">
+    <view class="btn-ripple"></view>
+    <icon type="camera" size="40" color="#fff" />
+    <text class="btn-text">拍照 / 选图</text>
+  </view>
+  
+  <view class="tips">
+    <text>· 尽量保证题目清晰，字迹端正 ·</text>
+  </view>
+</view>

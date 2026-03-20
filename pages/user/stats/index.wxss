@@ -1,0 +1,125 @@
+.stats-page {
+  min-height: 100vh;
+  background: var(--paper-white);
+  padding: 20px;
+  padding-top: 10px;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; padding: 100px 0;
+}
+.empty-icon {
+  font-size: 48px; color: var(--ink-light); opacity: 0.3;
+  font-family: "STZhongsong", serif; margin-bottom: 16px;
+}
+.empty-text { font-size: 16px; color: var(--ink-light); margin-bottom: 8px; }
+.empty-hint { font-size: 13px; color: var(--ink-light); opacity: 0.6; }
+
+/* 总览卡片 */
+.overview-section {
+  display: flex; justify-content: space-between; margin-bottom: 24px;
+}
+.stat-card {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  background: #fff; border-radius: 4px; padding: 20px 10px;
+  margin: 0 6px; border: 1px solid var(--ink-border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+}
+.stat-card:first-child { margin-left: 0; }
+.stat-card:last-child { margin-right: 0; }
+.stat-number {
+  font-size: 28px; font-weight: 600; color: var(--ink-black);
+  font-family: "STZhongsong", serif; margin-bottom: 6px;
+}
+.stat-label {
+  font-size: 12px; color: var(--ink-light); letter-spacing: 1px;
+}
+
+/* 区块通用 */
+.section-block {
+  background: #fff; border-radius: 4px; padding: 20px;
+  margin-bottom: 16px; border: 1px solid var(--ink-border);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+}
+.section-header {
+  display: flex; align-items: center; margin-bottom: 16px;
+}
+.section-icon {
+  width: 24px; height: 24px; display: flex; align-items: center; justify-content: center;
+  color: var(--cinnabar-red); font-family: "STZhongsong", serif; font-size: 14px;
+  border: 1px solid currentColor; border-radius: 2px; transform: rotate(-3deg);
+  margin-right: 10px;
+}
+.section-title {
+  font-size: 16px; color: var(--ink-black); font-weight: 500; letter-spacing: 1px;
+}
+
+/* 学科分布 */
+.subject-row {
+  display: flex; align-items: center; margin-bottom: 12px;
+}
+.subject-row:last-child { margin-bottom: 0; }
+.subject-name {
+  width: 60px; font-size: 13px; color: var(--ink-black); flex-shrink: 0;
+}
+.subject-bar-wrap {
+  flex: 1; height: 12px; background: var(--ink-bg); border-radius: 6px;
+  margin: 0 10px; overflow: hidden;
+}
+.subject-bar {
+  height: 100%; background: linear-gradient(to right, var(--indigo-blue), rgba(69, 93, 122, 0.6));
+  border-radius: 6px; min-width: 4px;
+  transition: width 0.5s ease;
+}
+.subject-count { font-size: 13px; color: var(--ink-light); width: 30px; text-align: right; }
+
+/* 掌握程度 */
+.mastery-row {
+  display: flex; align-items: center; margin-bottom: 12px;
+}
+.mastery-row:last-child { margin-bottom: 0; }
+.mastery-label {
+  width: 60px; font-size: 13px; color: var(--ink-black); flex-shrink: 0;
+}
+.mastery-bar-wrap {
+  flex: 1; height: 12px; background: var(--ink-bg); border-radius: 6px;
+  margin: 0 10px; overflow: hidden;
+}
+.mastery-bar {
+  height: 100%; border-radius: 6px; min-width: 4px;
+  transition: width 0.5s ease;
+}
+.mastery-1 { background: linear-gradient(to right, var(--cinnabar-red), rgba(192, 72, 81, 0.6)); }
+.mastery-3 { background: linear-gradient(to right, #d4a849, rgba(212, 168, 73, 0.6)); }
+.mastery-5 { background: linear-gradient(to right, #5a8f5a, rgba(90, 143, 90, 0.6)); }
+.mastery-count { font-size: 13px; color: var(--ink-light); width: 30px; text-align: right; }
+
+/* 趋势图 */
+.trend-chart {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  height: 160rpx; padding-top: 30px;
+}
+.trend-bar-col {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1;
+}
+.trend-count {
+  font-size: 11px; color: var(--ink-light); margin-bottom: 4px;
+}
+.trend-bar {
+  width: 24px; background: linear-gradient(to top, var(--indigo-blue), rgba(69, 93, 122, 0.4));
+  border-radius: 3px 3px 0 0; min-height: 4rpx;
+  transition: height 0.5s ease;
+}
+.trend-day {
+  font-size: 11px; color: var(--ink-light); margin-top: 6px;
+}
+
+/* 加载中 */
+.loading-wrap {
+  display: flex; justify-content: center; align-items: center;
+  padding: 100px 0;
+}
+.loading-text { font-size: 14px; color: var(--ink-light); letter-spacing: 2px; }

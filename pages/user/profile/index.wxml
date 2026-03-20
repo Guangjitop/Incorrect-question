@@ -1,0 +1,46 @@
+<view class="profile-page">
+  <view class="custom-nav-wrap">
+    <view style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+    <view class="custom-nav-bar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+      <text class="custom-nav-title">修身</text>
+    </view>
+  </view>
+
+  <view class="profile-header" style="margin-top: {{statusBarHeight + navBarHeight}}px;">
+    <view class="avatar-box">
+      <view class="ink-circle-flow"></view>
+      <image wx:if="{{avatarUrl}}" class="avatar-img" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">墨</view>
+    </view>
+    <view class="user-info">
+      <text class="nickname">{{nickName}}</text>
+      <text class="user-id">学号: {{studentId || '暂未授予'}}</text>
+    </view>
+  </view>
+
+  <view class="menu-list">
+    <view class="menu-item" bindtap="goToAccount" hover-class="menu-hover">
+      <view class="menu-left">
+        <text class="menu-icon">印</text>
+        <text class="menu-title">账号管理</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToStats" hover-class="menu-hover">
+      <view class="menu-left">
+        <text class="menu-icon" style="color:#6a4c6a;">史</text>
+        <text class="menu-title">过往砚史 (统计数据)</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    <view class="menu-item" bindtap="goToFeedback" hover-class="menu-hover">
+      <view class="menu-left">
+        <text class="menu-icon" style="color:#8e6c51;">书</text>
+        <text class="menu-title">飞鸽传书 (意见反馈)</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+  </view>
+  
+  <view class="ink-bg-decoration-bottom"></view>
+</view>

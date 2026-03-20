@@ -1,0 +1,50 @@
+<view class="container {{isBatchMode ? 'batch-mode-padding' : ''}}">
+  <view class="custom-nav-wrap">
+    <view style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+    <view class="custom-nav-bar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+      <text class="custom-nav-title">错题集</text>
+    </view>
+  </view>
+
+  <view class="header-section" style="top: {{statusBarHeight + navBarHeight}}px;">
+    <view class="top-bar">
+      <view class="search-box">
+        <icon type="search" size="14" color="#5c6b73" />
+        <input class="search-input" placeholder="寻题..." placeholder-class="ph-style" bindinput="onSearch" value="{{searchQuery}}" />
+        <icon type="clear" size="14" color="#e5e5e0" wx:if="{{searchQuery}}" catchtap="onClearSearch" />
+      </view>
+      <view class="batch-toggle" bindtap="toggleBatchMode">
+        {{isBatchMode ? '完成' : '梳理'}}
+      </view>
+    </view>
+    <view class="tabs-container">
+      <scroll-view class="tab-scroll" scroll-x enable-flex scroll-with-animation>
+        <view class="tab-item {{currentTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-val="all">全部</view>
+        <view class="tab-item {{currentTab === item.value ? 'active' : ''}}" wx:for="{{subjectTabs}}" wx:key="value" bindtap="switchTab" data-val="{{item.value}}">{{item.label}}</view>
+      </scroll-view>
+      <view class="more-filter" bindtap="openFilter">
+        <text>筛选</text>
+        <view class="filter-badge" wx:if="{{filterCount > 0}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="list-section" style="padding-top: {{statusBarHeight + navBarHeight + headerHeight - 10}}px;" scroll-y bindscrolltolower="onReachBottom" enable-flex>
+    <view class="ink-bg-decoration"></view>
+    
+    <block wx:for="{{errorList}}" wx:key="id">
+      <mistake-card item="{{item}}" isBatchMode="{{isBatchMode}}" bindtapcard="onCardTap" binddeletecard="onSingleDelete"></mistake-card>
+    </block>
+    
+    <view class="loading-tip" wx:if="{{loading}}"><text>纸落云烟...</text></view>
+    <view class="loading-tip" wx:if="{{!hasMore && errorList.length > 0}}"><text>— 尽矣 —</text></view>
+    <empty-state wx:if="{{!errorList.length && !loading}}"></empty-state>
+  </scroll-view>
+
+  <view class="fab-upload {{isBatchMode ? 'fab-hidden' : ''}}" hover-class="fab-hover" bindtap="goToUpload">
+    <text class="fab-icon">添</text>
+  </view>
+
+  <filter-drawer visible="{{filterVisible}}" bindclose="closeFilter" bindapply="applyFilter"></filter-drawer>
+  <batch-toolbar visible="{{isBatchMode}}" isAllSelected="{{isAllSelected}}" bindtoggleall="toggleSelectAll" bindmark="batchMark" bindmove="batchMove" bindremove="batchDelete"></batch-toolbar>
+</view>

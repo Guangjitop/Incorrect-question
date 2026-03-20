@@ -1,0 +1,21 @@
+# 微信开发者工具
+project.private.config.json
+
+# 依赖
+node_modules/
+miniprogram_npm/
+
+# IDE
+.cursor/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 云函数依赖（每个云函数目录下的 node_modules）
+cloudfunctions/**/node_modules/
+
+# 日志
+*.log

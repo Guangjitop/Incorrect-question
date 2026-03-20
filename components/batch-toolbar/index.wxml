@@ -1,0 +1,11 @@
+<view class="batch-bottom-bar" wx:if="{{visible}}">
+  <view class="select-all" bindtap="toggleSelectAll">
+    <view class="checkbox {{isAllSelected ? 'checked' : ''}}"></view>
+    <text>全选</text>
+  </view>
+  <view class="batch-actions">
+    <button class="batch-btn" bindtap="mark">标记掌握</button>
+    <button class="batch-btn btn-warning" bindtap="move">移动..</button>
+    <button class="batch-btn btn-danger" bindtap="remove">删 除</button>
+  </view>
+</view>

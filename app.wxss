@@ -1,0 +1,52 @@
+/* 全局国风水墨主题变量与基础样式 */
+page {
+  /* 调色板 Palette */
+  --ink-black: #1a1e24;      /* 水墨黑/宣纸黑 - 核心文字、图标 */
+  --ink-light: #5c6b73;      /* 淡墨色 - 辅助文字、边框 */
+  --paper-white: #f7f7f5;    /* 宣纸白/生宣色 - 全局背景 */
+  --indigo-blue: #455d7a;    /* 靛青/青花瓷 - 交互组件、主按钮 */
+  --cinnabar-red: #c04851;   /* 朱砂红 - 警告、徽章、删除、点缀 */
+  
+  /* 辅助背景/线条 */
+  --ink-bg: rgba(26, 30, 36, 0.03);  /* 极淡的墨迹背景 */
+  --ink-border: rgba(0, 0, 0, 0.06); /* 柔和的分割线 */
+  
+  /* 全局字体：向传统衬线/书法字体靠拢，同时保证可读性 */
+  font-family: -apple-system, BlinkMacSystemFont, "STZhongsong", "SimSun", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  
+  /* 重置部分默认样式 */
+  background-color: var(--paper-white);
+  color: var(--ink-black);
+  font-size: 16px;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+view, text, scroll-view, page {
+  box-sizing: border-box;
+}
+
+/* 消除所有 button 的默认边框，使用国风风格 */
+button::after {
+  display: none;
+}
+
+.text-danger {
+  color: var(--cinnabar-red);
+}
+
+.text-primary {
+  color: var(--indigo-blue);
+}
+
+.text-muted {
+  color: var(--ink-light);
+}
+
+/* 优雅的行数截断 */
+.clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}

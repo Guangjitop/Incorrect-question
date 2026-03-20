@@ -1,0 +1,45 @@
+<view class="home-page">
+  <view class="custom-nav-wrap">
+    <view style="height: {{statusBarHeight + navBarHeight}}px;"></view>
+    <view class="custom-nav-bar" style="padding-top: {{statusBarHeight}}px; height: {{navBarHeight}}px;">
+      <text class="custom-nav-title">知新</text>
+    </view>
+  </view>
+
+  <view class="ink-bg-decoration-top"></view>
+
+  <scroll-view scroll-y class="main-body" style="margin-top: {{statusBarHeight + navBarHeight}}px;">
+    <!-- 概览卡片 -->
+    <view class="overview-card">
+      <view class="greeting">温故而知新</view>
+      <view class="stats-row">
+        <view class="stat-item">
+          <text class="stat-num">0</text>
+          <text class="stat-label">今日待复习</text>
+        </view>
+        <view class="divider"></view>
+        <view class="stat-item">
+          <text class="stat-num">12</text>
+          <text class="stat-label">累计错题</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 快捷入口 -->
+    <view class="quick-actions">
+      <view class="action-btn action-primary" bindtap="goToUpload">
+        <view class="ink-circle-small"></view>
+        <text class="action-text">录入错题</text>
+      </view>
+      <view class="action-btn action-secondary" bindtap="goToList">
+        <view class="ink-circle-small"></view>
+        <text class="action-text">浏览集注</text>
+      </view>
+    </view>
+    
+    <!-- 占位留白或诗词 -->
+    <view class="poetry-container">
+      <text class="poetry-text">学而不思则罔，\n思而不学则殆。</text>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,52 @@
+.account-page {
+  min-height: 100vh;
+  background: var(--paper-white);
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+}
+.account-header {
+  padding: 60px 20px 20px;
+  background: var(--paper-white);
+  text-align: center; z-index: 10;
+}
+.title {
+  font-size: 20px; font-weight: 500; color: var(--ink-black); letter-spacing: 4px;
+  margin-bottom: 12px; display: block;
+}
+.ink-line { width: 40px; height: 2px; background: var(--cinnabar-red); margin: 0 auto; opacity: 0.8; border-radius: 1px; }
+
+.paper-container {
+  margin: 20px; background: #fff; border-radius: 4px; padding: 10px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04); border: 1px solid var(--ink-border);
+  z-index: 10; position: relative;
+}
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24px 0; border-bottom: 1px dashed var(--ink-border);
+}
+.info-row:last-child { border-bottom: none; }
+.menu-hover { background: rgba(0,0,0,0.02); }
+.info-label {
+  display: flex; align-items: center; font-size: 15px; color: var(--ink-light); letter-spacing: 1px;
+}
+.dot {
+  width: 4px; height: 4px; background: var(--indigo-blue); border-radius: 50%; margin-right: 8px;
+}
+.info-value { font-size: 15px; color: var(--ink-black); font-weight: 500; }
+.unbind { color: var(--cinnabar-red); opacity: 0.8; font-family: "STZhongsong", serif; }
+
+.action-area {
+  margin-top: 40px; padding: 0 20px; position: relative; z-index: 10;
+}
+.btn-danger {
+  background: var(--paper-white); color: var(--cinnabar-red); border: 1px solid var(--cinnabar-red);
+  border-radius: 40px; height: 48px; line-height: 48px; font-size: 16px; letter-spacing: 2px;
+  transition: all 0.3s;
+}
+.btn-danger:active { background: rgba(192, 72, 81, 0.05); }
+.btn-danger::after { border: none; }
+
+.ink-splash {
+  position: absolute; bottom: -20px; left: -20px; width: 200px; height: 200px;
+  background: radial-gradient(circle, rgba(142,108,81,0.05) 0%, transparent 60%); pointer-events: none;
+}

@@ -1,0 +1,167 @@
+.detail-page {
+  min-height: 100vh;
+  background: var(--paper-white);
+  display: flex;
+  flex-direction: column;
+}
+.detail-header {
+  padding: 60px 20px 20px;
+  background: var(--paper-white);
+  text-align: center;
+  z-index: 10;
+  position: relative;
+}
+.detail-header .title {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--ink-black);
+  letter-spacing: 4px;
+  margin-bottom: 12px;
+  display: block;
+}
+.ink-line {
+  width: 40px;
+  height: 2px;
+  background: var(--cinnabar-red);
+  margin: 0 auto;
+  opacity: 0.8;
+  border-radius: 1px;
+}
+
+.detail-body {
+  flex: 1;
+  padding: 20px;
+  box-sizing: border-box;
+}
+.paper-container {
+  background: #fff;
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  /* 类似纸张的装订线/纹理效果可加此处 */
+  border: 1px solid var(--ink-border);
+}
+
+.detail-tags {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+.tag {
+  font-size: 13px;
+  padding: 4px 12px;
+  border-radius: 2px;
+  border: 1px solid currentColor;
+  transform: rotate(-2deg);
+}
+.tag-math, .tag-undefined, .tag- { color: var(--indigo-blue); background: rgba(69,93,122,0.05); }
+.tag-english { color: var(--ink-light); background: rgba(92,107,115,0.05); }
+.tag-chinese { color: #8e6c51; background: rgba(142,108,81,0.05); }
+.tag-physics { color: #4a5d4e; background: rgba(74,93,78,0.05); }
+.tag-chemistry { color: #6a4c6a; background: rgba(106,76,106,0.05); }
+.tag-biology { color: #5a7a6b; background: rgba(90,122,107,0.05); }
+
+.time {
+  font-size: 13px;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+}
+
+.detail-image {
+  width: 100%;
+  height: 200px;
+  background: var(--paper-white);
+  margin-bottom: 12px;
+  border: 1px solid var(--ink-border);
+  padding: 4px;
+}
+.image-tip {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-light);
+  margin-bottom: 30px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+.mock-image {
+  height: 160px;
+  background: var(--paper-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+  border: 1px dashed var(--ink-border);
+}
+.ink-circle-small {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--ink-light);
+  opacity: 0.3;
+}
+.img-text {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink-light);
+  letter-spacing: 2px;
+}
+
+.detail-content {
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--ink-border);
+}
+.detail-label {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: var(--ink-light);
+  margin-bottom: 16px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.dot {
+  width: 4px; height: 4px;
+  background: var(--cinnabar-red);
+  border-radius: 50%;
+  margin-right: 8px;
+}
+.detail-text {
+  font-size: 16px;
+  color: var(--ink-black);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.detail-mastery {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.stars {
+  color: var(--indigo-blue);
+  letter-spacing: 4px;
+  font-family: "SimSun", serif;
+}
+
+.detail-footer {
+  padding: 20px;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+  background: transparent;
+}
+.btn-primary {
+  background: var(--indigo-blue);
+  color: #fff;
+  border-radius: 40px;
+  height: 48px;
+  line-height: 48px;
+  font-size: 16px;
+  letter-spacing: 4px;
+  box-shadow: 0 4px 12px rgba(69, 93, 122, 0.2);
+  transition: opacity 0.3s;
+}
+.btn-primary:active { opacity: 0.8; }
+.btn-primary::after { border: none; }

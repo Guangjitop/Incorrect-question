@@ -1,0 +1,40 @@
+<view class="detail-page">
+  <view class="detail-header">
+    <text class="title">错题集注</text>
+    <view class="ink-line"></view>
+  </view>
+  
+  <scroll-view class="detail-body" scroll-y>
+    <view class="paper-container">
+      <view class="detail-tags">
+        <text class="tag tag-{{detail.subjectType}}">{{detail.subject}}</text>
+        <text class="time">{{detail.createTime}}</text>
+      </view>
+      
+      <block wx:if="{{detail.imageFileID}}">
+        <image class="detail-image" src="{{detail.imageFileID}}" mode="aspectFit" bindtap="previewImage" />
+        <text class="image-tip">· 触图端详 ·</text>
+      </block>
+      <block wx:else>
+        <view class="mock-image">
+          <view class="ink-circle-small"></view>
+          <text class="img-text">无图</text>
+        </view>
+      </block>
+      
+      <view class="detail-content">
+        <view class="detail-label"><text class="dot"></text> 录入内容</view>
+        <text class="detail-text">{{detail.content}}</text>
+      </view>
+      
+      <view class="detail-mastery">
+        <text class="detail-label" style="margin-bottom:0;">掌握程度</text>
+        <text class="stars">{{detail.masteryStars}}</text>
+      </view>
+    </view>
+  </scroll-view>
+  
+  <view class="detail-footer">
+    <button class="btn-primary" bindtap="goBack">归 卷</button>
+  </view>
+</view>

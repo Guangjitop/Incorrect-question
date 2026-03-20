@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/home/index/index",
+    "pages/mistake/list/index",
+    "pages/user/profile/index",
+    "pages/user/account/index",
+    "pages/mistake/detail/index",
+    "pages/upload/index/index",
+    "pages/upload/edit/index",
+    "pages/upload/ocr/index",
+    "pages/user/stats/index",
+    "pages/user/feedback/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#F7F7F5",
+    "navigationBarTitleText": "我的错题本",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#5c6b73",
+    "selectedColor": "#1a1e24",
+    "backgroundColor": "#F7F7F5",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/mistake/list/index",
+        "text": "错题"
+      },
+      {
+        "pagePath": "pages/user/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,100 @@
+.upload-page {
+  height: 100vh;
+  background: var(--paper-white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 120px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 增加右下角的一个水墨淡出效果装饰 */
+.upload-page::after {
+  content: '';
+  position: absolute;
+  right: -50px;
+  bottom: -50px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--ink-bg) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 80px;
+  position: relative;
+}
+
+.title {
+  display: block;
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--ink-black);
+  letter-spacing: 4px;
+  margin-bottom: 16px;
+}
+
+.ink-line {
+  width: 40px;
+  height: 2px;
+  background: var(--cinnabar-red);
+  margin: 0 auto 16px;
+  opacity: 0.8;
+  border-radius: 1px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--ink-light);
+  letter-spacing: 1px;
+}
+
+.upload-btn {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  background: var(--indigo-blue);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 30px rgba(69, 93, 122, 0.2);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.upload-btn:active {
+  transform: scale(0.95);
+}
+
+.btn-ripple {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  border: 1px solid var(--indigo-blue);
+  animation: inkRipple 3s infinite ease-out;
+  opacity: 0;
+}
+
+@keyframes inkRipple {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.btn-text {
+  color: #fff;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.tips {
+  color: var(--ink-light);
+  font-size: 12px;
+  opacity: 0.6;
+}

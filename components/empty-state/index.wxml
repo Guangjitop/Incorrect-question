@@ -1,0 +1,9 @@
+<view class="empty-state">
+  <image wx:if="{{icon}}" src="{{icon}}" class="empty-icon" mode="aspectFit" />
+  <view wx:else class="empty-icon-ink">
+    <view class="ink-circle"></view>
+    <text class="ink-text">空</text>
+  </view>
+  <text class="empty-text">同学你还没错题哦，点击+号添加一个吧</text>
+  <view class="ink-splash"></view>
+</view>

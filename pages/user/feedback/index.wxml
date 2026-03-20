@@ -1,0 +1,74 @@
+<view class="feedback-page">
+  <!-- 提交区 -->
+  <view class="form-section">
+    <view class="section-header">
+      <text class="section-icon">笺</text>
+      <text class="section-title">书写建言</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">类型</text>
+      <picker bindchange="onTypeChange" value="0" range="{{typeOptions}}" range-key="label">
+        <view class="picker-value">
+          <text>{{typeOptions[0].label}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">内容</text>
+      <textarea
+        class="form-textarea"
+        placeholder="请详述你的建议或遇到的问题..."
+        value="{{content}}"
+        bindinput="onContentInput"
+        maxlength="1000"
+        auto-height
+      />
+      <text class="char-count">{{content.length}}/1000</text>
+    </view>
+
+    <view class="form-item">
+      <text class="form-label">联系方式（选填）</text>
+      <input
+        class="form-input"
+        placeholder="邮箱或手机号，方便我们回复"
+        value="{{contact}}"
+        bindinput="onContactInput"
+      />
+    </view>
+
+    <button class="submit-btn" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '飞鸽传递中...' : '放飞信鸽'}}
+    </button>
+  </view>
+
+  <!-- 历史反馈 -->
+  <view class="history-section" wx:if="{{feedbackList.length > 0}}">
+    <view class="section-header">
+      <text class="section-icon" style="color:#6a4c6a;">卷</text>
+      <text class="section-title">往期书函</text>
+    </view>
+
+    <view wx:for="{{feedbackList}}" wx:key="_id" class="feedback-item">
+      <view class="feedback-meta">
+        <text class="feedback-type">{{item.typeLabel}}</text>
+        <text class="feedback-date">{{item.dateStr}}</text>
+      </view>
+      <text class="feedback-content">{{item.content}}</text>
+      <view wx:if="{{item.status === 'replied'}}" class="feedback-status replied">已回复</view>
+      <view wx:else class="feedback-status pending">待处理</view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{listLoading}}" class="loading-wrap">
+    <text class="loading-text">展卷阅览中...</text>
+  </view>
+
+  <!-- 无更多 -->
+  <view wx:if="{{!hasMore && feedbackList.length > 0}}" class="no-more">
+    <text class="no-more-text">— 墨尽于此 —</text>
+  </view>
+</view>

@@ -1,0 +1,9 @@
+{
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "filter-drawer": "/components/filter-drawer/index",
+    "batch-toolbar": "/components/batch-toolbar/index",
+    "mistake-card": "/components/mistake-card/index",
+    "empty-state": "/components/empty-state/index"
+  }
+}
