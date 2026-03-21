@@ -1,0 +1,9 @@
+{
+  "name": "questionEngine",
+  "version": "1.0.0",
+  "description": "错题结构化解析与标签引擎（无LLM）",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

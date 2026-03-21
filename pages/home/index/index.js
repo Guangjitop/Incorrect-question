@@ -38,6 +38,7 @@ Page({
     wx.navigateTo({ url: '/pages/review/index/index' });
   },
   async fetchHomeStats() {
+    if (!wx.cloud) return;
     try {
       const res = await wx.cloud.callFunction({
         name: 'user',

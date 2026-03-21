@@ -41,6 +41,10 @@ exports.main = async (event, context) => {
         return await handleGetReviewList(event, openid);
       case 'updateReviewStatus':
         return await handleUpdateReviewStatus(event, openid);
+      case 'getReviewQueue':
+        return await handleGetReviewQueue(event, openid);
+      case 'reviewUpdate':
+        return await handleReviewUpdate(event, openid);
       default:
         return fail(`未知操作: ${action}`);
     }
@@ -65,10 +69,20 @@ async function handleAdd(event, openid) {
     mastery = 1,
     folder = 'default',
     tags = [],
-    // 新增质量相关字段
+    // 新增质量及结构化相关字段
     raw_text = '',
     confidence = 0,
     layout_blocks = [],
+    questionType = 'unknown',
+    structuredData = {},
+    formatVersion = 2, // 标记为第二代结构化数据
+    // 引擎自动填充字段
+    answer = '',
+    analysis = '',
+    knowledge_tags = [],
+    engine_confidence = 0,
+    needs_review = false,
+    review_status = 'none',
   } = event;
 
   if (!subject || !content) {
@@ -87,11 +101,21 @@ async function handleAdd(event, openid) {
       mastery: Number(mastery),
       folder,
       tags,
-      // 错题录入质量字段
+      // 错题录入质量与结构化字段
       raw_text,
       final_text: content,
       confidence,
       layout_blocks,
+      questionType,
+      structuredData,
+      formatVersion,
+      // 引擎自动填充字段
+      answer,
+      analysis,
+      knowledge_tags,
+      engine_confidence,
+      needs_review,
+      review_status,
       reviewCount: 0,
       nextReviewTime: now,
       createdAt: now,
@@ -461,4 +485,88 @@ async function handleUpdateReviewStatus(event, openid) {
   });
 
   return success({ updated: res.stats.updated, nextReviewTime: nextDate }, '复习状态更新成功');
+}
+
+// ================================================================
+//  获取引擎复核队列（needs_review=true 且未审批的题目）
+//  参数: page, pageSize, subject?(可选过滤)
+// ================================================================
+async function handleGetReviewQueue(event, openid) {
+  const { page = 1, pageSize = 20, subject } = event;
+
+  const condition = {
+    _openid: openid,
+    needs_review: true,
+    review_status: _.neq('approved'),
+  };
+  if (subject) condition.subject = subject;
+
+  const { total } = await collection.where(condition).count();
+  const skip = (page - 1) * pageSize;
+  const { data: list } = await collection
+    .where(condition)
+    .orderBy('createdAt', 'desc')
+    .skip(skip)
+    .limit(pageSize)
+    .get();
+
+  return success({
+    list,
+    pagination: { page, pageSize, total, totalPages: Math.ceil(total / pageSize) },
+  }, '复核队列查询成功');
+}
+
+// ================================================================
+//  人工复核回写
+//  参数: id, answer?, analysis?, knowledge_tags?, review_status('approved'|'rejected')
+// ================================================================
+async function handleReviewUpdate(event, openid) {
+  const { id, answer, analysis, knowledge_tags, review_status } = event;
+  if (!id) return fail('缺少参数: id');
+
+  const validStatuses = ['approved', 'rejected', 'pending'];
+  if (review_status && !validStatuses.includes(review_status)) {
+    return fail('review_status 取值须为 approved/rejected/pending');
+  }
+
+  // 权限校验
+  const { data: existing } = await collection.doc(id).get();
+  if (existing._openid !== openid) {
+    return fail('无权修改该错题', 403);
+  }
+
+  const updateData = { updatedAt: db.serverDate() };
+
+  if (answer !== undefined) updateData.answer = answer;
+  if (analysis !== undefined) updateData.analysis = analysis;
+  if (knowledge_tags !== undefined) updateData.knowledge_tags = knowledge_tags;
+  if (review_status) {
+    updateData.review_status = review_status;
+    // 审批通过后取消复核标记
+    if (review_status === 'approved') {
+      updateData.needs_review = false;
+    }
+  }
+
+  // 同步更新 structuredData 中的对应字段
+  if (answer !== undefined || analysis !== undefined) {
+    const sd = existing.structuredData || {};
+    if (answer !== undefined) sd.answer = answer;
+    if (analysis !== undefined) sd.analysis = analysis;
+    updateData.structuredData = sd;
+
+    // 同步更新兼容 content 字段
+    let contentParts = [existing.content || ''];
+    if (answer !== undefined) {
+      contentParts = contentParts.filter(p => !p.startsWith('【答案】'));
+      contentParts.push(`【答案】\n${answer}`);
+    }
+    if (analysis !== undefined) {
+      contentParts = contentParts.filter(p => !p.startsWith('【解析】'));
+      contentParts.push(`【解析】\n${analysis}`);
+    }
+  }
+
+  const res = await collection.doc(id).update({ data: updateData });
+  return success({ updated: res.stats.updated }, '复核更新成功');
 }

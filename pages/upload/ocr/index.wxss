@@ -1,117 +1,223 @@
-.ocr-page {
-  min-height: 100vh;
-  background: var(--paper-white);
-  padding: 20px;
-  box-sizing: border-box;
+/* 页面底色背景 */
+.ocr-edit-page {
+  width: 100vw;
+  height: 100vh;
+  background: #f7f9fa;
+  display: flex;
+  flex-direction: column;
 }
+
+/* 顶部加载状态 */
 .loading-state {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  height: 60vh;
-}
-.loading-state .tip {
-  margin-top: 20px;
-  font-size: 15px;
-  color: var(--ink-light);
-  letter-spacing: 1px;
-}
-.form-container {
-  background: var(--paper-white);
+  align-items: center;
   height: 100%;
 }
-.image-preview {
+.loading-state .tip {
+  margin-top: 30rpx;
+  color: #455d7a;
+  font-size: 32rpx;
+}
+
+/* 工作台满屏 */
+.workspace-container {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  margin-bottom: 30px;
-  background: #fff;
-  padding: 10px;
-  border-radius: 4px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
-  position: relative;
-}
-.image-preview image {
-  width: 100%;
-  height: 160px;
+  flex: 1;
+  overflow: hidden;
 }
 
-/* 状态像印章一样 */
+/* 横向学科选择栏 */
+.subject-tabs {
+  white-space: nowrap;
+  background: #fff;
+  padding: 10rpx 0;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.02);
+  z-index: 10;
+}
+.tab-item {
+  display: inline-block;
+  padding: 10rpx 36rpx;
+  margin: 0 16rpx;
+  font-size: 28rpx;
+  color: #666;
+  border-radius: 30rpx;
+  background: #f0f2f5;
+  transition: all 0.3s;
+}
+.tab-item.active {
+  background: #e1f0ff;
+  color: #0b5fb5;
+  font-weight: bold;
+}
+
+/* 图片对半屏区 */
+.image-section {
+  position: relative;
+  height: 380rpx; /* 固定高度给原图对照 */
+  background: #222;
+  flex-shrink: 0;
+}
+.image-section image {
+  width: 100%;
+  height: 100%;
+}
 .status-seal {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  font-family: inherit;
-  font-size: 12px;
-  padding: 4px 10px;
-  border-radius: 2px;
-  border: 1px solid currentColor;
-  transform: rotate(-5deg);
+  top: 20rpx;
+  right: 20rpx;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  border-radius: 6rpx;
+  font-weight: bold;
 }
-.status-seal.success { color: var(--indigo-blue); background: rgba(69,93,122,0.05); }
-.status-seal.fail { color: var(--cinnabar-red); background: rgba(192,72,81,0.05); }
+.status-seal.success { background: rgba(82, 196, 26, 0.85); color: #fff; }
+.status-seal.fail { background: rgba(245, 34, 45, 0.85); color: #fff; }
 
-.form-group {
-  margin-bottom: 30px;
+/* 中间悬浮工具条 */
+.toolbar {
+  display: flex;
+  padding: 16rpx 24rpx;
+  background: #fff;
+  border-bottom: 1rpx solid #eee;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03);
+  z-index: 5;
 }
-.form-group .label {
-  font-size: 15px;
-  color: var(--ink-black);
-  margin-bottom: 12px;
-  font-weight: 500;
+.tool-btn {
+  font-size: 26rpx;
+  padding: 10rpx 24rpx;
+  border-radius: 8rpx;
+  margin-right: 16rpx;
 }
+.tool-btn.format { background: #fee2e2; color: #dc2626; font-weight: bold;}
+.tool-btn.outline { background: #f3f4f6; color: #374151;}
 
-/* 信笺式大输入框 */
-.paper-textarea {
-  width: 100%;
-  height: 120px;
-  background: transparent;
-  padding: 12px;
-  font-size: 16px;
-  color: var(--ink-black);
+/* 下拉编辑表单区 */
+.form-section {
+  flex: 1;
+  height: 0;
+  padding: 24rpx;
   box-sizing: border-box;
-  /* 制作信笺横线 */
-  background-image: linear-gradient(var(--ink-border) 1px, transparent 1px);
-  background-size: 100% 32px;
-  line-height: 32px;
-  border: 1px solid var(--ink-border);
-  border-radius: 4px;
 }
 
-/* 单行选项组：下划线风格 */
-.row-group {
+.input-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.input-card .card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--ink-border);
-  padding-bottom: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 16rpx;
 }
-.row-group .label {
+.input-card .card-header .title {
+  font-size: 28rpx;
+  font-weight: bolder;
+  color: #333;
+  display: block;
+}
+.extract-btn {
+  font-size: 24rpx;
+  color: #0b5fb5;
+  background: #e1f0ff;
+  padding: 6rpx 20rpx;
+  border-radius: 20rpx;
+  font-weight: bold;
+}
+.edit-area {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 30rpx;
+  line-height: 1.6;
+  color: #1a1a1a;
+}
+
+/* 双选 Picker 组合 */
+.inline-pickers {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 16rpx 24rpx;
+  border-radius: 12rpx;
+  flex: 1;
+  margin: 0 10rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.04);
+}
+.picker-item:first-child { margin-left: 0; }
+.picker-item:last-child { margin-right: 0; }
+.picker-item .label { font-size: 26rpx; color: #666; }
+.picker-val { font-size: 28rpx; color: #0b5fb5; font-weight: bold; }
+
+/* 悬浮保存按钮 */
+.bottom-action {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: #fff;
+  padding: 20rpx 30rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 -4rpx 16rpx rgba(0,0,0,0.05);
+  z-index: 100;
+}
+.btn-submit {
+  background: #455d7a;
+  color: #fff;
+  border-radius: 40rpx;
+  font-weight: 500;
+  font-size: 32rpx;
+  padding: 8rpx 0;
+}
+
+/* 选项渲染区 */
+.option-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+.opt-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #0b5fb5;
+  margin-right: 16rpx;
+  margin-top: 4rpx;
+  width: 40rpx;
+}
+.opt-extract-btn {
+  font-size: 22rpx;
+  color: #0b5fb5;
+  background: #e1f0ff;
+  padding: 2rpx 12rpx;
+  border-radius: 12rpx;
+  margin-right: 12rpx;
+  margin-top: 10rpx;
+}
+.opt-area {
+  flex: 1;
+  min-height: 80rpx;
+}
+
+/* 标签输入区 */
+.tag-inputs {
+  display: flex;
+  flex-direction: column;
+}
+.single-input {
+  height: 80rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+.single-input:last-child {
+  border-bottom: none;
   margin-bottom: 0;
 }
-.row-group picker {
-  flex: 1;
-  text-align: right;
-}
-.picker-val {
-  font-size: 16px;
-  color: var(--ink-black);
-}
-.arrow { color: var(--ink-light); margin-left: 8px; font-family: sans-serif; }
-
-.btn-submit {
-  background: var(--indigo-blue);
-  color: #fff;
-  border-radius: 40px;
-  height: 48px;
-  line-height: 48px;
-  font-size: 16px;
-  letter-spacing: 2px;
-  margin-top: 40px;
-  box-shadow: 0 4px 12px rgba(69, 93, 122, 0.2);
-  transition: opacity 0.3s;
-}
-.btn-submit:active { opacity: 0.8; }
-.btn-submit::after { border: none; }

@@ -22,10 +22,63 @@
         </view>
       </block>
       
-      <view class="detail-content">
-        <view class="detail-label"><text class="dot"></text> 录入内容</view>
-        <text class="detail-text">{{detail.content}}</text>
-      </view>
+      <!-- V2版本结构化渲染 -->
+      <block wx:if="{{detail.formatVersion === 2}}">
+        <view class="detail-content">
+          <view class="detail-label">
+            <view style="display:flex; align-items:center;"><text class="dot"></text> 题干</view>
+            <text wx:if="{{isEditing}}" class="extract-btn" catchtouchstart="markRed" catchmousedown="markRed" data-field="stem">红底标注</text>
+          </view>
+          <textarea wx:if="{{isEditing}}" class="edit-textarea" value="{{editData.stem}}" bindinput="onInputStem" auto-height hold-keyboard="{{true}}"></textarea>
+          <rich-text wx:else class="detail-text" nodes="{{detail.formattedStem}}"></rich-text>
+        </view>
+        <view class="detail-content" wx:if="{{detail.structuredData.options && detail.structuredData.options.length > 0}}">
+          <view class="detail-label"><text class="dot"></text> 选项</view>
+          <block wx:if="{{isEditing}}">
+            <view class="option-row" wx:for="{{editData.options}}" wx:key="index">
+              <text class="opt-label">{{index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}}.</text>
+              <view style="display:flex; flex-direction:column; flex:1;">
+                <text class="extract-btn" style="align-self:flex-end; margin-bottom:4px;" catchtouchstart="markRed" catchmousedown="markRed" data-field="options" data-index="{{index}}">红底标注</text>
+                <textarea class="edit-textarea" value="{{item}}" data-index="{{index}}" bindinput="onInputOption" auto-height hold-keyboard="{{true}}"></textarea>
+              </view>
+            </view>
+          </block>
+          <block wx:else>
+            <view class="static-option" wx:for="{{detail.formattedOptions}}" wx:key="index">
+              <text class="opt-label">{{index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}}.</text>
+              <rich-text class="detail-text" nodes="{{item}}"></rich-text>
+            </view>
+          </block>
+        </view>
+        <view class="detail-content">
+          <view class="detail-label">
+            <view style="display:flex; align-items:center;"><text class="dot"></text> 答案</view>
+            <text wx:if="{{isEditing}}" class="extract-btn" catchtouchstart="markRed" catchmousedown="markRed" data-field="answer">红底标注</text>
+          </view>
+          <textarea wx:if="{{isEditing}}" class="edit-textarea" value="{{editData.answer}}" bindinput="onInputAnswer" auto-height hold-keyboard="{{true}}"></textarea>
+          <rich-text wx:else class="detail-text" nodes="{{detail.formattedAnswer}}"></rich-text>
+        </view>
+        <view class="detail-content">
+          <view class="detail-label">
+            <view style="display:flex; align-items:center;"><text class="dot"></text> 解析</view>
+            <text wx:if="{{isEditing}}" class="extract-btn" catchtouchstart="markRed" catchmousedown="markRed" data-field="analysis">红底标注</text>
+          </view>
+          <textarea wx:if="{{isEditing}}" class="edit-textarea" value="{{editData.analysis}}" bindinput="onInputAnalysis" auto-height hold-keyboard="{{true}}"></textarea>
+          <rich-text wx:else class="detail-text" nodes="{{detail.formattedAnalysis}}"></rich-text>
+        </view>
+      </block>
+
+      <!-- 旧版本内容渲染 -->
+      <block wx:else>
+        <view class="detail-content">
+          <view class="detail-label">
+            <view style="display:flex; align-items:center;"><text class="dot"></text> 录入内容</view>
+            <text wx:if="{{isEditing}}" class="extract-btn" catchtouchstart="markRed" catchmousedown="markRed" data-field="content">红底标注</text>
+          </view>
+          <textarea wx:if="{{isEditing}}" class="edit-textarea" value="{{editData.content}}" bindinput="onInputContent" auto-height hold-keyboard="{{true}}"></textarea>
+          <rich-text wx:else class="detail-text" nodes="{{detail.formattedContent}}"></rich-text>
+        </view>
+      </block>
       
       <view class="detail-mastery">
         <text class="detail-label" style="margin-bottom:0;">掌握程度</text>
@@ -35,6 +88,13 @@
   </scroll-view>
   
   <view class="detail-footer">
-    <button class="btn-primary" bindtap="goBack">归 卷</button>
+    <block wx:if="{{!isEditing}}">
+      <button class="btn-outline" bindtap="toggleEdit">二次编辑</button>
+      <button class="btn-primary" bindtap="goBack">归 卷</button>
+    </block>
+    <block wx:else>
+      <button class="btn-outline" bindtap="toggleEdit">取消编辑</button>
+      <button class="btn-primary" bindtap="saveEdit">保存修改</button>
+    </block>
   </view>
 </view>

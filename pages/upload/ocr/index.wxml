@@ -1,42 +1,121 @@
-<view class="ocr-page">
+<view class="ocr-edit-page">
   <view class="loading-state" wx:if="{{status === 'loading'}}">
     <icon type="waiting" size="40" color="#455d7a"/>
     <text class="tip">{{loadingText}}</text>
   </view>
 
-  <scroll-view scroll-y class="form-container" wx:if="{{status === 'ready'}}">
-    <view class="image-preview" wx:if="{{tempFilePath}}">
+  <view class="workspace-container" wx:if="{{status === 'ready'}}">
+    
+    <!-- 学科切换 Tab -->
+    <scroll-view scroll-x class="subject-tabs" enable-flex>
+      <view 
+        wx:for="{{subjects}}" 
+        wx:key="type" 
+        class="tab-item {{subjectIndex === index ? 'active' : ''}}"
+        data-index="{{index}}"
+        bindtap="onSelectSubject"
+      >
+        {{item.label}}
+      </view>
+    </scroll-view>
+
+    <!-- 图文分屏：上分屏图片预览 -->
+    <view class="image-section" wx:if="{{tempFilePath}}">
       <image src="{{tempFilePath}}" mode="aspectFit" bindtap="previewImage"></image>
       <view class="status-seal {{ocrSuccess ? 'success' : 'fail'}}">
-        <text>{{ocrSuccess ? '识别成功' : '识别失败，请手动输入'}}</text>
+        <text>{{ocrSuccess ? '识别成功' : '失败/无图，请手动录入'}}</text>
       </view>
     </view>
 
-    <view class="form-group paper-input-group">
-      <view class="label">题目内容</view>
-      <textarea class="content-input paper-textarea" value="{{content}}" bindinput="onContentInput" placeholder="请输入题目文字..." maxlength="-1"></textarea>
+    <!-- 工具栏 -->
+    <view class="toolbar">
+      <view class="tool-btn format" bindtap="formatText">✨ 一键整理</view>
+      <view class="tool-btn outline" bindtap="restoreText">恢复原文</view>
+      <view class="tool-btn outline" bindtap="undoText">撤销</view>
     </view>
 
-    <view class="form-group row-group">
-      <view class="label">所属学科</view>
-      <picker bindchange="onSubjectChange" value="{{subjectIndex}}" range="{{subjects}}" range-key="label">
-        <view class="picker-val">
-          {{subjectIndex > -1 ? subjects[subjectIndex].label : '请选择学科'}} 
-          <text class="arrow">></text>
+    <!-- 下分屏录入表单 -->
+    <scroll-view scroll-y class="form-section">
+      <view class="input-card">
+        <view class="card-header">
+          <text class="title">题干 *</text>
+          <text class="extract-btn" catchtouchstart="markRedInStem" catchmousedown="markRedInStem">红底标注</text>
         </view>
-      </picker>
-    </view>
+        <textarea class="edit-area" value="{{stem}}" bindinput="onInputStem" bindblur="onBlurField" placeholder="输入主体题目内容..." maxlength="-1" auto-height hold-keyboard="{{true}}"></textarea>
+      </view>
 
-    <view class="form-group row-group">
-      <view class="label">掌握程度</view>
-      <picker bindchange="onMasteryChange" value="{{masteryIndex}}" range="{{masteryLevels}}" range-key="label">
-        <view class="picker-val">
-          {{masteryLevels[masteryIndex].label}} 
-          <text class="arrow">></text>
+      <!-- 动态选项渲染区 -->
+      <view class="input-card" wx:if="{{questionTypes[typeIndex].value === 'choice'}}">
+        <view class="card-header">
+          <text class="title">选项内容</text>
         </view>
-      </picker>
-    </view>
-    
-    <button class="btn-submit" bindtap="submit">保存至错题本</button>
-  </scroll-view>
+        <block wx:for="{{options.length > 0 ? options : ['', '', '', '']}}" wx:key="index">
+          <view class="option-row">
+            <text class="opt-label">{{index === 0 ? 'A' : index === 1 ? 'B' : index === 2 ? 'C' : 'D'}}.</text>
+            <text class="opt-extract-btn" catchtouchstart="extractToOption" catchmousedown="extractToOption" data-index="{{index}}">提取</text>
+            <textarea class="edit-area opt-area" value="{{item}}" data-index="{{index}}" bindinput="onInputOption" bindblur="onBlurField" placeholder="输入选项内容..." maxlength="-1" auto-height></textarea>
+          </view>
+        </block>
+      </view>
+
+      <view class="input-card">
+        <view class="card-header">
+          <text class="title">答案</text>
+          <text class="extract-btn" catchtouchstart="extractToAnswer" catchmousedown="extractToAnswer">从题干提取</text>
+        </view>
+        <textarea class="edit-area" value="{{answer}}" bindinput="onInputAnswer" bindblur="onBlurField" placeholder="输入标准答案..." maxlength="-1" auto-height></textarea>
+      </view>
+
+      <view class="input-card">
+        <view class="card-header">
+          <text class="title">解析</text>
+          <text class="extract-btn" catchtouchstart="extractToAnalysis" catchmousedown="extractToAnalysis">从题干提取</text>
+        </view>
+        <textarea class="edit-area" value="{{analysis}}" bindinput="onInputAnalysis" bindblur="onBlurField" placeholder="输入文字版思路详解..." maxlength="-1" auto-height></textarea>
+      </view>
+
+      <view class="input-card">
+        <view class="card-header">
+          <text class="title">知识点 & 标签</text>
+          <text class="extract-btn" catchtouchstart="extractToKnowledge" catchmousedown="extractToKnowledge">提取到知识点</text>
+        </view>
+        <view class="tag-inputs">
+          <input class="single-input" value="{{knowledge_points}}" bindinput="onInputKnowledge" placeholder="输入考点/知识点..." />
+          <input class="single-input" value="{{tags}}" bindinput="onInputTags" placeholder="输入自定义标签，用逗号分隔..." />
+        </view>
+      </view>
+
+      <view class="inline-pickers">
+        <view class="picker-item">
+          <text class="label">题型：</text>
+          <picker bindchange="onTypeChange" value="{{typeIndex}}" range="{{questionTypes}}" range-key="label">
+            <view class="picker-val">{{questionTypes[typeIndex].label}} ▾</view>
+          </picker>
+        </view>
+
+        <view class="picker-item">
+          <text class="label">掌握级别：</text>
+          <picker bindchange="onMasteryChange" value="{{masteryIndex}}" range="{{masteryLevels}}" range-key="label">
+            <view class="picker-val">{{masteryLevels[masteryIndex].label}} ▾</view>
+          </picker>
+        </view>
+
+        <view class="picker-item">
+          <text class="label">难度：</text>
+          <picker bindchange="onDifficultyChange" value="{{difficultyIndex}}" range="{{difficulties}}">
+            <view class="picker-val">{{difficulties[difficultyIndex]}} ▾</view>
+          </picker>
+        </view>
+      </view>
+
+      <!-- 底部留白 -->
+      <view class="safe-bottom" style="height: 100rpx;"></view>
+    </scroll-view>
+
+  </view>
+
+  <!-- 悬浮保存按钮 -->
+  <view class="bottom-action" wx:if="{{status === 'ready'}}">
+    <button class="btn-submit" bindtap="submit">保存整理至错题本</button>
+  </view>
 </view>

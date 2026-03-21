@@ -1,0 +1,10 @@
+{
+  "_comment": "v2 题型模板（当前主逻辑以 analysisGenerator.js 的统一模板为准）",
+  "templates": {
+    "single_choice": "本题考查{top1_tag}。关键信息有{evidence}。答案为{answer}。",
+    "multiple_choice": "本题考查{top1_tag}。关键信息有{evidence}。答案为{answer}。",
+    "fill_blank": "本题考查{top1_tag}。关键信息有{evidence}。答案为{answer}。",
+    "qa": "本题考查{top1_tag}。关键信息有{evidence}。答案为{answer}。",
+    "unknown": "本题考查{top1_tag}。关键信息有{evidence}。（建议人工补充答案和详细解析）"
+  }
+}
